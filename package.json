@@ -27,14 +27,14 @@
   },
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/plumblinehq/plumbline-server.git"
+    "url": "git+https://github.com/Plumbline-hqs/plumbline-server.git"
   },
   "bugs": {
-    "url": "https://github.com/plumblinehq/plumbline-server/issues"
+    "url": "https://github.com/Plumbline-hqs/plumbline-server/issues"
   },
-  "homepage": "https://github.com/plumblinehq/plumbline-server#readme",
+  "homepage": "https://github.com/Plumbline-hqs/plumbline-server#readme",
   "dependencies": {
-    "@plumblinehq/plumbline-checks": "github:plumblinehq/plumbline-checks#v0.2.3",
+    "@plumblinehq/plumbline-checks": "github:Plumbline-hqs/plumbline-checks#v0.2.3",
     "fastify": "^5.12.3",
     "postgres": "^3.4.9",
     "yaml": "^2.9.0"

@@ -2,7 +2,7 @@
 
 Thanks for considering a contribution to Plumbline.
 
-Plumbline is three repositories in the `plumblinehq` org:
+Plumbline is three repositories in the `Plumbline-hqs` org:
 
 - **plumbline-checks** — the SEP conformance checks, as a library and CLI
 - **plumbline-server** — Postgres store, HTTP API, the scheduled scan job

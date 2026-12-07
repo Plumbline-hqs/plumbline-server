@@ -1,10 +1,10 @@
 # plumbline-server
 
-Postgres store and HTTP API for [Plumbline](https://github.com/plumblinehq),
+Postgres store and HTTP API for [Plumbline](https://github.com/Plumbline-hqs),
 the Stellar anchor conformance directory. **A live instance runs at
 <https://plumbline-server.onrender.com>** — the public API the directory's web
 front end consumes. A scheduled GitHub Actions workflow runs the checks from
-[`@plumblinehq/plumbline-checks`](https://github.com/plumblinehq/plumbline-checks)
+[`@plumblinehq/plumbline-checks`](https://github.com/Plumbline-hqs/plumbline-checks)
 against every anchor every 15 minutes; this service stores every result and
 computes grades and regressions. It contains no check logic: if a check needs
 fixing it gets fixed upstream and pulled in as a tag bump — never reimplemented
@@ -13,7 +13,7 @@ or special-cased here.
 ## Relationship to SDF anchor-tests
 
 The Stellar Development Foundation maintains
-[`@stellar/anchor-tests`](https://github.com/stellar-anchor-tests) and hosts it
+[`@stellar/anchor-tests`](https://github.com/stellar/stellar-anchor-tests) and hosts it
 at anchor-validator.stellar.org; it is the right tool for an anchor operator
 testing their own anchor, including authenticated flows. Plumbline is a
 scheduled, ecosystem-wide, read-only monitor and is never presented as a
@@ -61,7 +61,7 @@ release tag.
 
 ```json
 "dependencies": {
-  "@plumblinehq/plumbline-checks": "github:plumblinehq/plumbline-checks#v0.2.3"
+  "@plumblinehq/plumbline-checks": "github:Plumbline-hqs/plumbline-checks#v0.2.3"
 }
 ```
 
