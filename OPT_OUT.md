@@ -10,8 +10,9 @@ argument, and no requirement to explain why.
 - Only `GET`, `HEAD` and `OPTIONS`. Plumbline never sends a `POST` to an anchor.
 - One request in flight per host, at least two seconds apart, with jitter, so
   scans never arrive as a burst.
-- A `User-Agent` naming this project, so any log entry is traceable to us:
-  `plumbline-checks (+https://github.com/Plumbline-hqs/plumbline-checks)`.
+- A `User-Agent` naming this project and carrying a contact address, so any log
+  entry is traceable to a person:
+  `plumbline-checks (+https://github.com/Plumbline-hqs/plumbline-checks; vjfamzy@gmail.com)`.
 - No authentication, no signing, no deposit or withdrawal flow. SEP-10
   challenges are fetched and verified client-side; they are never signed and
   never submitted to a token endpoint, and no account is ever funded.
@@ -20,12 +21,20 @@ argument, and no requirement to explain why.
 
 ## How to opt out
 
-Open an issue in this repository and say which home domain to remove:
+Either channel is enough; use whichever suits you.
+
+**Email** — write to **vjfamzy@gmail.com** with the home domain in the subject
+line. This is the address carried in the `User-Agent` Plumbline sends, so it is
+also the right place to reply to a scan you did not expect, or to ask what a
+result means before deciding anything. No reason needed.
+
+**GitHub issue** — open an issue in this repository and say which home domain
+to remove:
 
 <https://github.com/Plumbline-hqs/plumbline-server/issues/new?labels=opt-out&title=Opt+out:+example.com>
 
-That issue tracker is the documented contact channel for this project. It needs
-nothing beyond a GitHub account, and the request stays on the public record.
+The issue tracker needs nothing beyond a GitHub account, and keeps the request
+on the public record.
 
 If you would rather send the change yourself, open a pull request adding an
 entry to `seeds/optout.yaml`:

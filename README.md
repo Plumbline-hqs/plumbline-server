@@ -31,7 +31,7 @@ These are guard conditions, not preferences:
 4. **No funded accounts.**
 5. **Politeness by default.** One request in flight per host, minimum 2s
    between requests to the same host, jittered scheduling, a `User-Agent`
-   carrying a contact URL, and the committed `seeds/optout.yaml` as the
+   carrying a contact URL and address, plus the committed `seeds/optout.yaml` as the
    audit trail, documented in [`OPT_OUT.md`](./OPT_OUT.md). Any anchor that
    asks to be removed is removed.
 6. **No secrets in evidence.** Response bodies stored as evidence are truncated
