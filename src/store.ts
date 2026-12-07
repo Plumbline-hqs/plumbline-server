@@ -144,6 +144,20 @@ export class Store {
     return rows[0]!.id;
   }
 
+  /**
+   * Mark an anchor opted out, keeping the reason for the audit trail.
+   *
+   * `seeds/optout.yaml` is the record and this is how it takes effect: every
+   * read path filters `opted_out = FALSE`, so this row is what actually removes
+   * the anchor from the directory, from its own pages and from its badge. An
+   * anchor that has never been scanned has no row and needs none.
+   */
+  async markOptedOut(homeDomain: string, note: string): Promise<void> {
+    await this.#sql`
+        UPDATE anchors SET opted_out = TRUE, opt_out_note = ${note}
+        WHERE home_domain = ${homeDomain} AND opted_out = FALSE`;
+  }
+
   async listAnchors(options: { enabledOnly?: boolean } = {}): Promise<
     Array<{
       id: string;
@@ -372,7 +386,7 @@ export class Store {
   async getAnchorDetail(homeDomain: string): Promise<AnchorDetailRow | null> {
     const anchorRows = await this.#sql`
         SELECT id, home_domain, network, display_name, added_at, enabled, opted_out, opt_out_note
-        FROM anchors WHERE home_domain = ${homeDomain}`;
+        FROM anchors WHERE home_domain = ${homeDomain} AND opted_out = FALSE`;
     const anchor = anchorRows[0];
     if (anchor === undefined) {
       return null;
@@ -410,7 +424,7 @@ export class Store {
         FROM anchors a
         LEFT JOIN runs r ON r.anchor_id = a.id
         LEFT JOIN check_results cr ON cr.run_id = r.id
-        WHERE a.home_domain = ${homeDomain}
+        WHERE a.home_domain = ${homeDomain} AND a.opted_out = FALSE
         GROUP BY a.id, r.id, r.started_at, r.finished_at, r.status, r.overall_score, r.checks_lib_version
         ORDER BY r.started_at DESC NULLS LAST
         LIMIT ${limit}`;
@@ -445,11 +459,11 @@ export class Store {
     const rows = await this.#sql`
         SELECT r.id, r.started_at, r.overall_score
         FROM runs r JOIN anchors a ON a.id = r.anchor_id
-        WHERE a.home_domain = ${homeDomain} AND r.status = 'complete'
+        WHERE a.home_domain = ${homeDomain} AND a.opted_out = FALSE AND r.status = 'complete'
           AND r.started_at >= now() - make_interval(secs => ${days * 24 * 60 * 60})
         ORDER BY r.started_at ASC`;
     if (rows.length === 0) {
-      const exists = await this.#sql`SELECT 1 FROM anchors WHERE home_domain = ${homeDomain}`;
+      const exists = await this.#sql`SELECT 1 FROM anchors WHERE home_domain = ${homeDomain} AND opted_out = FALSE`;
       return exists.length === 0 ? null : [];
     }
     const runIds = rows.map((row) => row.id);
@@ -491,7 +505,7 @@ export class Store {
     const rows = await this.#sql`
         SELECT r.overall_score
         FROM runs r JOIN anchors a ON a.id = r.anchor_id
-        WHERE a.home_domain = ${homeDomain} AND r.status = 'complete'
+        WHERE a.home_domain = ${homeDomain} AND a.opted_out = FALSE AND r.status = 'complete'
         ORDER BY r.started_at DESC LIMIT 1`;
     const row = rows[0];
     return row === undefined || row.overall_score === null ? null : Number(row.overall_score);

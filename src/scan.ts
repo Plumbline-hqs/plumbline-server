@@ -54,6 +54,14 @@ try {
   }
   const seeds = await loadSeedLists();
   const optedOut = new Set(seeds.optOuts.map((o) => o.homeDomain));
+  // Apply the opt-out list before scanning. Skipping the domain is only half
+  // the promise: the row is what stops it being served, so a request to be
+  // removed takes effect on the first pass rather than whenever someone
+  // remembers to flip the column by hand.
+  for (const optOut of seeds.optOuts) {
+    await store.markOptedOut(optOut.homeDomain, optOut.note);
+    console.log(`seed ${optOut.homeDomain}: opted out, removed from the directory`);
+  }
   for (const anchor of seeds.anchors) {
     if (optedOut.has(anchor.homeDomain)) {
       console.log(`seed ${anchor.homeDomain}: opted out, skipping`);
